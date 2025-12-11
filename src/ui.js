@@ -15,6 +15,11 @@ import { TransformNode } from './nodes/transformNode';
 import { MergeNode } from './nodes/mergeNode';
 import { SplitNode } from './nodes/splitNode';
 import { ConditionalNode } from './nodes/conditionalNode';
+import { PromptNode } from './nodes/promptNode';
+import { TokenizerNode } from './nodes/tokenizerNode';
+import { CSVInputNode } from './nodes/csvInputNode';
+import { LoggerNode } from './nodes/loggerNode';
+import { APICallNode } from './nodes/apiCallNode';
 
 import 'reactflow/dist/style.css';
 
@@ -30,6 +35,11 @@ const nodeTypes = {
   merge: MergeNode,
   split: SplitNode,
   conditional: ConditionalNode,
+  prompt: PromptNode,
+  tokenizer: TokenizerNode,
+  csvInput: CSVInputNode,
+  logger: LoggerNode,
+  apiCall: APICallNode,
 };
 
 const selector = (state) => ({

@@ -16,6 +16,11 @@ export const PipelineToolbar = () => {
                 <DraggableNode type='merge' label='Merge' />
                 <DraggableNode type='split' label='Split' />
                 <DraggableNode type='conditional' label='Conditional' />
+                <DraggableNode type='prompt' label='Prompt' />
+                <DraggableNode type='tokenizer' label='Tokenizer' />
+                <DraggableNode type='csvInput' label='CSV Input' />
+                <DraggableNode type='logger' label='Logger' />
+                <DraggableNode type='apiCall' label='API Call' />
             </div>
         </div>
     );
