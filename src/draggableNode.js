@@ -10,24 +10,21 @@ export const DraggableNode = ({ type, label }) => {
   
     return (
       <div
-        className={type}
+        className={`
+          ${type}
+          min-w-[90px] h-16 flex items-center justify-center flex-col
+          rounded-lg bg-gradient-to-br from-primary-600 to-primary-700
+          cursor-grab active:cursor-grabbing
+          shadow-md hover:shadow-lg
+          transition-all duration-200
+          hover:scale-105 hover:from-primary-500 hover:to-primary-600
+          border border-primary-500/20
+        `}
         onDragStart={(event) => onDragStart(event, type)}
         onDragEnd={(event) => (event.target.style.cursor = 'grab')}
-        style={{ 
-          cursor: 'grab', 
-          minWidth: '80px', 
-          height: '60px',
-          display: 'flex', 
-          alignItems: 'center', 
-          borderRadius: '8px',
-          backgroundColor: '#1C2536',
-          justifyContent: 'center', 
-          flexDirection: 'column'
-        }} 
         draggable
       >
-          <span style={{ color: '#fff' }}>{label}</span>
+          <span className="text-white text-sm font-medium select-none">{label}</span>
       </div>
     );
-  };
-  
+};  

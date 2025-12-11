@@ -3,6 +3,7 @@
 
 import { useState } from 'react';
 import NodeWrapper from './NodeWrapper';
+import { NodeInput, NodeCheckbox } from './NodeComponents';
 
 export const CSVInputNode = ({ id, data }) => {
   const [fileName, setFileName] = useState(data?.fileName || 'data.csv');
@@ -14,58 +15,27 @@ export const CSVInputNode = ({ id, data }) => {
       title="CSV Input"
       icon="📊"
       outputs={[{ id: `${id}-data` }]}
-      style={{ minWidth: '240px' }}
+      className="min-w-[240px]"
     >
-      <div style={{ marginBottom: '10px' }}>
-        <label style={{ display: 'block', marginBottom: '4px', fontSize: '12px', fontWeight: '500' }}>
-          File Name:
-        </label>
-        <input
-          type="text"
-          value={fileName}
-          onChange={(e) => setFileName(e.target.value)}
-          style={{
-            width: '100%',
-            padding: '6px 8px',
-            border: '1px solid #ddd',
-            borderRadius: '4px',
-            fontSize: '13px'
-          }}
-          placeholder="data.csv"
-        />
-      </div>
-      <div style={{ marginBottom: '10px' }}>
-        <label style={{ display: 'block', marginBottom: '4px', fontSize: '12px', fontWeight: '500' }}>
-          Delimiter:
-        </label>
-        <input
-          type="text"
-          value={delimiter}
-          onChange={(e) => setDelimiter(e.target.value)}
-          style={{
-            width: '100%',
-            padding: '6px 8px',
-            border: '1px solid #ddd',
-            borderRadius: '4px',
-            fontSize: '13px'
-          }}
-          maxLength="1"
-        />
-      </div>
-      <label style={{ 
-        display: 'flex', 
-        alignItems: 'center', 
-        fontSize: '12px',
-        cursor: 'pointer'
-      }}>
-        <input
-          type="checkbox"
-          checked={hasHeader}
-          onChange={(e) => setHasHeader(e.target.checked)}
-          style={{ marginRight: '6px' }}
-        />
-        First row is header
-      </label>
+      <NodeInput
+        label="File Name:"
+        type="text"
+        value={fileName}
+        onChange={(e) => setFileName(e.target.value)}
+        placeholder="data.csv"
+      />
+      <NodeInput
+        label="Delimiter:"
+        type="text"
+        value={delimiter}
+        onChange={(e) => setDelimiter(e.target.value)}
+        maxLength="1"
+      />
+      <NodeCheckbox
+        label="First row is header"
+        checked={hasHeader}
+        onChange={(e) => setHasHeader(e.target.checked)}
+      />
     </NodeWrapper>
   );
 };

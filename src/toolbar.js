@@ -3,10 +3,10 @@
 import { DraggableNode } from './draggableNode';
 
 export const PipelineToolbar = () => {
-
     return (
-        <div style={{ padding: '10px' }}>
-            <div style={{ marginTop: '20px', display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
+        <div className="bg-gradient-to-br from-slate-50 to-slate-100 p-4 border-b border-slate-200">
+            <h3 className="text-sm font-semibold text-slate-700 mb-3 uppercase tracking-wide">Node Library</h3>
+            <div className="flex flex-wrap gap-3">
                 <DraggableNode type='customInput' label='Input' />
                 <DraggableNode type='llm' label='LLM' />
                 <DraggableNode type='customOutput' label='Output' />

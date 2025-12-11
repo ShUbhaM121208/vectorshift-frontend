@@ -1,6 +1,7 @@
 // llmNode.js
 
 import NodeWrapper from './NodeWrapper';
+import { NodeLabel } from './NodeComponents';
 
 export const LLMNode = ({ id, data }) => {
   return (
@@ -14,9 +15,9 @@ export const LLMNode = ({ id, data }) => {
         { id: `${id}-response` }
       ]}
     >
-      <div style={{ color: '#666', fontSize: '12px', fontStyle: 'italic' }}>
+      <NodeLabel>
         Language Model Node
-      </div>
+      </NodeLabel>
     </NodeWrapper>
   );
 }

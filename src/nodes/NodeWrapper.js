@@ -10,34 +10,19 @@ const NodeWrapper = ({
   inputs = [], 
   outputs = [], 
   children,
-  style = {}
+  className = ''
 }) => {
   return (
-    <div 
-      style={{
-        border: '2px solid #333',
-        borderRadius: '8px',
-        padding: '16px',
-        backgroundColor: '#fff',
-        minWidth: '220px',
-        minHeight: '100px',
-        boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
-        fontSize: '14px',
-        ...style // Allow custom styles to override defaults
-      }}
-    >
+    <div className={`
+      bg-white rounded-lg shadow-lg border-2 border-slate-200
+      p-4 min-w-[220px] min-h-[100px]
+      hover:shadow-xl transition-shadow duration-200
+      ${className}
+    `}>
       {/* Header with title and optional icon */}
-      <div style={{ 
-        marginBottom: '12px', 
-        fontWeight: 'bold',
-        fontSize: '15px',
-        display: 'flex',
-        alignItems: 'center',
-        gap: '8px',
-        color: '#1a1a1a'
-      }}>
-        {icon && <span style={{ fontSize: '18px' }}>{icon}</span>}
-        <span>{title}</span>
+      <div className="flex items-center gap-2 mb-3 font-semibold text-slate-800">
+        {icon && <span className="text-xl">{icon}</span>}
+        <span className="text-sm">{title}</span>
       </div>
 
       {/* Dynamic input handles on the left side */}
@@ -47,18 +32,15 @@ const NodeWrapper = ({
           type="target"
           position={Position.Left}
           id={input.id}
+          className="w-3 h-3 !bg-primary-500 !border-2 !border-white hover:!bg-primary-600 transition-colors"
           style={{
-            top: `${((index + 1) * 100) / (inputs.length + 1)}%`,
-            background: '#555',
-            width: '12px',
-            height: '12px',
-            border: '2px solid #fff'
+            top: `${((index + 1) * 100) / (inputs.length + 1)}%`
           }}
         />
       ))}
 
       {/* Main content area - flexible via children prop */}
-      <div style={{ marginTop: '8px' }}>
+      <div className="mt-2">
         {children}
       </div>
 
@@ -69,12 +51,9 @@ const NodeWrapper = ({
           type="source"
           position={Position.Right}
           id={output.id}
+          className="w-3 h-3 !bg-primary-500 !border-2 !border-white hover:!bg-primary-600 transition-colors"
           style={{
-            top: `${((index + 1) * 100) / (outputs.length + 1)}%`,
-            background: '#555',
-            width: '12px',
-            height: '12px',
-            border: '2px solid #fff'
+            top: `${((index + 1) * 100) / (outputs.length + 1)}%`
           }}
         />
       ))}

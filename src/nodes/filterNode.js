@@ -3,6 +3,7 @@
 
 import { useState } from 'react';
 import NodeWrapper from './NodeWrapper';
+import { NodeInput, NodeSelect } from './NodeComponents';
 
 export const FilterNode = ({ id, data }) => {
   const [filterType, setFilterType] = useState(data?.filterType || 'contains');
@@ -15,46 +16,23 @@ export const FilterNode = ({ id, data }) => {
       inputs={[{ id: `${id}-input` }]}
       outputs={[{ id: `${id}-output` }]}
     >
-      <div style={{ marginBottom: '10px' }}>
-        <label style={{ display: 'block', marginBottom: '4px', fontSize: '12px', fontWeight: '500' }}>
-          Condition:
-        </label>
-        <select 
-          value={filterType} 
-          onChange={(e) => setFilterType(e.target.value)}
-          style={{ 
-            width: '100%', 
-            padding: '6px 8px',
-            border: '1px solid #ddd',
-            borderRadius: '4px',
-            fontSize: '13px',
-            backgroundColor: '#fff'
-          }}
-        >
-          <option value="contains">Contains</option>
-          <option value="equals">Equals</option>
-          <option value="startsWith">Starts With</option>
-          <option value="endsWith">Ends With</option>
-        </select>
-      </div>
-      <div>
-        <label style={{ display: 'block', marginBottom: '4px', fontSize: '12px', fontWeight: '500' }}>
-          Value:
-        </label>
-        <input 
-          type="text" 
-          value={filterValue} 
-          onChange={(e) => setFilterValue(e.target.value)}
-          style={{ 
-            width: '100%', 
-            padding: '6px 8px',
-            border: '1px solid #ddd',
-            borderRadius: '4px',
-            fontSize: '13px'
-          }}
-          placeholder="Filter value..."
-        />
-      </div>
+      <NodeSelect
+        label="Condition:"
+        value={filterType}
+        onChange={(e) => setFilterType(e.target.value)}
+      >
+        <option value="contains">Contains</option>
+        <option value="equals">Equals</option>
+        <option value="startsWith">Starts With</option>
+        <option value="endsWith">Ends With</option>
+      </NodeSelect>
+      <NodeInput
+        label="Value:"
+        type="text"
+        value={filterValue}
+        onChange={(e) => setFilterValue(e.target.value)}
+        placeholder="Filter value..."
+      />
     </NodeWrapper>
   );
 };
