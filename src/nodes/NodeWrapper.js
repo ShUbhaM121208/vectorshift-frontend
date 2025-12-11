@@ -10,15 +10,19 @@ const NodeWrapper = ({
   inputs = [], 
   outputs = [], 
   children,
-  className = ''
+  className = '',
+  style = {}
 }) => {
   return (
-    <div className={`
-      bg-white rounded-lg shadow-lg border-2 border-slate-200
-      p-4 min-w-[220px] min-h-[100px]
-      hover:shadow-xl transition-shadow duration-200
-      ${className}
-    `}>
+    <div 
+      className={`
+        bg-white rounded-lg shadow-lg border-2 border-slate-200
+        p-4 min-w-[220px] min-h-[100px]
+        hover:shadow-xl transition-shadow duration-200
+        ${className}
+      `}
+      style={style}
+    >
       {/* Header with title and optional icon */}
       <div className="flex items-center gap-2 mb-3 font-semibold text-slate-800">
         {icon && <span className="text-xl">{icon}</span>}
